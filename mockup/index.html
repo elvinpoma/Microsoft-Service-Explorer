@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f8" />
+    <meta
+      name="description"
+      content="Explora aplicaciones y servicios de Microsoft en un solo lugar."
+    />
+    <link rel="icon" type="image/png" href="../src/fotos/Designer.png" />
+    <title>Aplicaciones Microsoft</title>
+    <link rel="preconnect" href="https://static2.sharepointonline.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Microsoft, inicio">
+        <span class="microsoft-mark" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i
+        ></span>
+        <span>Microsoft</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-section">Aplicaciones</span>
+      </a>
+      <a
+        class="microsoft-link"
+        href="https://www.microsoft.com/es-es/"
+        target="_blank"
+        rel="noreferrer"
+        >Microsoft.com <span aria-hidden="true">↗</span></a
+      >
+    </header>
+
+    <main id="catalogo">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">EXPLORA EL ECOSISTEMA MICROSOFT</p>
+        <h1 id="page-title">
+          Todas tus aplicaciones,<br class="mobile-break" />
+          en un solo lugar.
+        </h1>
+        <p class="intro-copy">
+          Encuentra la herramienta que necesitas para trabajar, crear y
+          conectar.
+        </p>
+        <div class="search-wrap">
+          <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <label class="sr-only" for="app-search">Buscar aplicaciones</label>
+          <input
+            id="app-search"
+            type="search"
+            placeholder="Buscar una aplicación o servicio"
+            autocomplete="off"
+          />
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </div>
+      </section>
+
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <h2 id="catalog-title">Aplicaciones</h2>
+          <span id="results-count" aria-live="polite"></span>
+        </div>
+        <nav
+          class="categories"
+          id="category-filters"
+          aria-label="Filtrar por categoría"
+        ></nav>
+        <div class="catalog-tools">
+          <label
+            >Mostrar
+            <select id="favorite-filter">
+              <option value="all">Todas las aplicaciones</option>
+              <option value="favorites">Solo favoritas</option>
+            </select>
+          </label>
+          <label
+            >Necesidad
+            <select id="use-filter">
+              <option value="Todas">Todas las necesidades</option>
+            </select>
+          </label>
+          <label
+            >Área
+            <select id="area-filter">
+              <option value="Todas">Todas las áreas</option>
+            </select>
+          </label>
+          <label
+            >Ordenar
+            <select id="sort-apps">
+              <option value="featured">Destacadas</option>
+              <option value="az">Nombre (A–Z)</option>
+              <option value="za">Nombre (Z–A)</option>
+            </select>
+          </label>
+        </div>
+        <div class="app-grid" id="app-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">⌕</span>
+          <h3>No encontramos aplicaciones</h3>
+          <p>Prueba otra búsqueda o selecciona una categoría diferente.</p>
+          <button type="button" id="clear-search">
+            Mostrar todas las aplicaciones
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="app-dialog"
+      id="app-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-description"
+    >
+      <div class="dialog-content">
+        <button
+          class="dialog-close"
+          id="dialog-close"
+          type="button"
+          aria-label="Cerrar detalles"
+        >
+          ×
+        </button>
+        <div class="dialog-app-heading">
+          <div id="dialog-icon"></div>
+          <div>
+            <p class="dialog-eyebrow" id="dialog-category"></p>
+            <h2 id="dialog-title"></h2>
+          </div>
+        </div>
+        <p class="dialog-description" id="dialog-description"></p>
+        <p class="dialog-extra" id="dialog-extra"></p>
+        <section class="best-for-section" aria-labelledby="best-for-title">
+          <h3 id="best-for-title">Ideal para</h3>
+          <p id="dialog-audience"></p>
+        </section>
+        <section class="dialog-section" aria-labelledby="capabilities-title">
+          <h3 id="capabilities-title">¿Qué puedes hacer?</h3>
+          <ul class="capabilities-list" id="dialog-capabilities"></ul>
+        </section>
+        <div class="dialog-uses" id="dialog-uses"></div>
+        <section
+          class="dialog-section related-section"
+          aria-labelledby="related-title"
+        >
+          <h3 id="related-title">También te puede interesar</h3>
+          <div class="related-apps" id="dialog-related"></div>
+        </section>
+        <div class="dialog-actions">
+          <a
+            class="open-app-button"
+            id="dialog-open-app"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            >Abrir aplicación <span aria-hidden="true">↗</span></a
+          >
+          <button class="dialog-back-button" id="dialog-back" type="button">
+            Volver al catálogo
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="footer">
+      <span
+        >Catálogo ampliado con productos de Microsoft 365, Azure, Dynamics 365 y
+        Power Platform.</span
+      >
+      <span>La disponibilidad puede variar según la región y la licencia.</span>
+    </footer>
+  </body>
+</html>
